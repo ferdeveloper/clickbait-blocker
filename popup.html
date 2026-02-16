@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clickbait Blocker</title>
+  <style>
+    body {
+      width: 260px;
+      padding: 12px 16px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    .hint {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .custom-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee;
+    }
+    .custom-section label {
+      margin-bottom: 6px;
+    }
+    .custom-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .custom-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .custom-row input:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    .custom-row button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .custom-row button:hover {
+      background: #1557b0;
+    }
+    .custom-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .custom-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .custom-list li span {
+      flex: 1;
+      min-width: 0;
+    }
+    .custom-list button {
+      flex-shrink: 0;
+      margin-left: 8px;
+      padding: 4px 8px;
+      border: none;
+      border-radius: 4px;
+      background: #ccc;
+      color: #333;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .custom-list button:hover {
+      background: #e57373;
+      color: #fff;
+    }
+    .custom-hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <label for="display-mode">Cómo mostrar textos clickbait</label>
+  <select id="display-mode">
+    <option value="tachar">Tachar (rojo)</option>
+    <option value="ocultar">Ocultar</option>
+    <option value="resaltar">Resaltar (fondo)</option>
+  </select>
+  <p class="hint">El cambio se aplica al instante en las pestañas abiertas.</p>
+
+  <section class="custom-section">
+    <label>Tus frases personalizadas</label>
+    <div class="custom-row">
+      <input type="text" id="custom-input" placeholder="Añade un texto..." maxlength="200" />
+      <button type="button" id="custom-add">Añadir</button>
+    </div>
+    <ul class="custom-list" id="custom-list"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

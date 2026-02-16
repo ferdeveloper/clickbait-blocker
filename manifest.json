@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Clickbait Blocker",
+  "version": "1.0.0",
+  "description": "Resalta o modifica textos clickbait en la web",
+  "permissions": ["storage"],
+  "icons": {
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clickbait Blocker",
+    "default_icon": "icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["phrases.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
